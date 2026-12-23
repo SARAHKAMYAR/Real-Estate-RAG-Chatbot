@@ -85,7 +85,9 @@ The video ends with an **explanation** of the optional web-search feature and a 
    cp .env.example .env
    ```
 
-2. Open `.env` locally and set `GROQ_API_KEY`. The default provider is Groq. To use Anthropic instead, explicitly set `LLM_PROVIDER=anthropic` and supply `ANTHROPIC_API_KEY`.
+2. Open `.env` locally, set `POSTGRES_PASSWORD` to a long random value, and set `GROQ_API_KEY`. The default provider is Groq. To use Anthropic instead, explicitly set `LLM_PROVIDER=anthropic` and supply `ANTHROPIC_API_KEY`.
+
+   If you already have a database volume from an earlier version, it was created with the password `postgres`: either set `POSTGRES_PASSWORD=postgres`, or recreate the volume with `docker compose down -v` (this discards the local data).
 
 3. Start the database, ingestion job, and API:
 
